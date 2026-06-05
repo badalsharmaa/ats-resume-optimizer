@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Optimizer - Portable Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-primary: #3b82f6;
+            --accent-secondary: #8b5cf6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+        }
+
+        header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 2.2rem;
+            height: 2.2rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #c084fc;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            padding: 2rem;
+            gap: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            backdrop-filter: blur(16px);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: border-color 0.3s;
+        }
+
+        .panel:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.75rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #d1d5db;
+        }
+
+        .input-text, .textarea {
+            width: 100%;
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .input-text:focus, .textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+        }
+
+        .textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--card-border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(17, 24, 39, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--accent-primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            color: var(--accent-primary);
+        }
+
+        .file-info {
+            display: none;
+            width: 100%;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+
+        .file-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 80%;
+        }
+
+        .remove-file {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .radio-card {
+            border: 1px solid var(--card-border);
+            background: rgba(17, 24, 39, 0.5);
+            border-radius: 10px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .radio-card.active {
+            border-color: var(--accent-secondary);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .radio-card input {
+            display: none;
+        }
+
+        .radio-card-dot {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--text-muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .radio-card.active .radio-card-dot {
+            border-color: var(--accent-secondary);
+        }
+
+        .radio-card.active .radio-card-dot::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-secondary);
+            border-radius: 50%;
+        }
+
+        .radio-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .radio-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .radio-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Loading / Log Screen */
+        .progress-overlay {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .log-container {
+            background: #060913;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 1rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            max-height: 180px;
+            overflow-y: auto;
+            color: #34d399;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .log-line {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .log-time {
+            color: var(--text-muted);
+        }
+
+        /* Result Panel Styles */
+        .results-container {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scores-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .score-card {
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .score-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .score-circle.before {
+            border: 4px solid var(--warning);
+            color: var(--warning);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+        }
+
+        .score-circle.after {
+            border: 4px solid var(--success);
+            color: var(--success);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .result-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-download {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-download:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid var(--card-border);
+            gap: 1.5rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.75rem 0.25rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
+        .tab-pane {
+            display: none;
+            padding-top: 1rem;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Keywords Table */
+        .kw-table-container {
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        th {
+            background: rgba(17, 24, 39, 0.9);
+            color: #d1d5db;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .badge-status {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge-status.yes {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-status.no {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-importance {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .badge-importance.high {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+        }
+
+        .badge-importance.medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: #fbbf24;
+        }
+
+        .badge-importance.low {
+            background: rgba(59, 130, 246, 0.1);
+            color: #60a5fa;
+        }
+
+        /* Preview Panel */
+        .preview-box {
+            background: rgba(6, 9, 19, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            max-height: 450px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            color: #e5e7eb;
+        }
+
+        .placeholder-text {
+            color: var(--text-muted);
+            text-align: center;
+            margin: auto 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .placeholder-icon {
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            border-top: 1px solid var(--card-border);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">▲</div>
+            <div class="logo-text">ATS Resume Optimizer</div>
+        </div>
+        <span class="badge">Zero-Install Studio</span>
+    </header>
+
+    <main>
+        <!-- Left Column: Input Form -->
+        <div class="panel">
+            <div class="panel-title">Resume & Optimization Config</div>
+            
+            <form id="optimizerForm">
+                <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                    
+                    <div class="form-group">
+                        <label for="apiKey">Gemini API Key</label>
+                        <input type="password" id="apiKey" class="input-text" placeholder="AIzaSy..." required>
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;">
+                            Your key is processed locally and never stored on any server.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Original Resume PDF</label>
+                        <div id="dropZone" class="upload-zone">
+                            <div class="upload-icon">📄</div>
+                            <div><strong>Click to upload</strong> or drag and drop</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">PDF resumes only</div>
+                        </div>
+                        <input type="file" id="resumeFile" accept=".pdf" style="display: none;" required>
+                        <div id="fileInfo" class="file-info">
+                            <span class="file-name" id="selectedFileName">resume.pdf</span>
+                            <button type="button" class="remove-file" id="btnRemoveFile">Remove</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobDescription">Target Job Description</label>
+                        <textarea id="jobDescription" class="textarea" placeholder="Paste the target job description here..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Visual Resume Style</label>
+                        <div class="radio-group">
+                            <div class="radio-card active" onclick="selectStyle('minimalist', this)">
+                                <div class="radio-card-dot"></div>
+                                <div class="radio-details">
+                                    <span class="radio-title">Minimalist</span>
+                                    <span class="radio-desc">Georgia serif, executive layout</span>
+                                </div>
+                                <input type="radio" name="template" value="minimalist" checked>
+                            </div>
+                            <div class="radio-card" onclick="selectStyle('modern', this)">
+                                <div class="radio-card-dot"></div>
+                                <div class="radio-details">
+                                    <span class="radio-title">Modern Accent</span>
+                                    <span class="radio-desc">Helvetica sans-serif, clean borders</span>
+                                </div>
+                                <input type="radio" name="template" value="modern">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customInstructions">Custom Prompt Adjustments (Optional)</label>
+                        <input type="text" id="customInstructions" class="input-text" placeholder="e.g. Focus on leadership aspects, ignore junior internship...">
+                    </div>
+
+                    <button type="submit" id="btnSubmit" class="btn">
+                        <span>⚡</span> Optimize Resume
+                    </button>
+                </div>
+            </form>
+
+            <!-- Progress Log Screen -->
+            <div id="progressScreen" class="progress-overlay">
+                <label>Optimization Pipeline Monitor</label>
+                <div id="logContainer" class="log-container"></div>
+            </div>
+        </div>
+
+        <!-- Right Column: Results & Previews -->
+        <div class="panel" style="justify-content: flex-start;">
+            <div class="panel-title">Optimization Output</div>
+
+            <!-- Empty Placeholder -->
+            <div id="placeholder" class="placeholder-text">
+                <div class="placeholder-icon">🤖</div>
+                <h3>Awaiting Inputs</h3>
+                <p style="max-width: 300px;">Upload a PDF resume, paste a target job description, and start optimization to review metrics and preview the results here.</p>
+            </div>
+
+            <!-- Real Results Dashboard -->
+            <div id="resultsDashboard" class="results-container">
+                <div class="scores-grid">
+                    <div class="score-card">
+                        <span class="score-label">Original ATS Fit</span>
+                        <div class="score-circle before" id="scoreBefore">0</div>
+                    </div>
+                    <div class="score-card">
+                        <span class="score-label">Optimized ATS Fit</span>
+                        <div class="score-circle after" id="scoreAfter">0</div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <a href="#" id="downloadPdf" class="btn-download" target="_blank">
+                        <span>📥</span> Download PDF Resume
+                    </a>
+                    <a href="#" id="downloadMd" class="btn-download" target="_blank">
+                        <span>📝</span> Download Markdown
+                    </a>
+                </div>
+
+                <div class="tabs-header">
+                    <button class="tab-btn active" onclick="switchTab('tabPreview', this)">Optimized Resume</button>
+                    <button class="tab-btn" onclick="switchTab('tabKeywords', this)">Keyword Coverage</button>
+                    <button class="tab-btn" onclick="switchTab('tabSummary', this)">Improvements</button>
+                </div>
+
+                <!-- Tab: Preview -->
+                <div id="tabPreview" class="tab-pane active">
+                    <div class="preview-box" id="resumePreview"></div>
+                </div>
+
+                <!-- Tab: Keywords -->
+                <div id="tabKeywords" class="tab-pane">
+                    <div class="kw-table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Keyword</th>
+                                    <th>Found Original?</th>
+                                    <th>Found Optimized?</th>
+                                    <th>Importance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="keywordsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab: Summary -->
+                <div id="tabSummary" class="tab-pane">
+                    <div class="preview-box" id="improvementSummaryBox"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Zero-Install ATS Resume Optimizer Client | Designed for privacy, portability, and zero runtime cost.
+    </footer>
+
+    <script>
+        // Form & Upload Zone Handlers
+        const dropZone = document.getElementById('dropZone');
+        const resumeFileInput = document.getElementById('resumeFile');
+        const fileInfo = document.getElementById('fileInfo');
+        const selectedFileName = document.getElementById('selectedFileName');
+        const btnRemoveFile = document.getElementById('btnRemoveFile');
+        const optimizerForm = document.getElementById('optimizerForm');
+        const btnSubmit = document.getElementById('btnSubmit');
+
+        // State variables
+        let selectedFile = null;
+
+        // Drag & Drop
+        dropZone.addEventListener('click', () => resumeFileInput.click());
+        
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+
+        resumeFileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        btnRemoveFile.addEventListener('click', () => {
+            selectedFile = null;
+            resumeFileInput.value = '';
+            fileInfo.style.display = 'none';
+            dropZone.style.display = 'flex';
+        });
+
+        function handleFileSelect(file) {
+            if (file.type !== 'application/pdf') {
+                alert('Please upload a PDF file.');
+                return;
+            }
+            selectedFile = file;
+            selectedFileName.textContent = file.name;
+            dropZone.style.display = 'none';
+            fileInfo.style.display = 'flex';
+        }
+
+        // Style selection
+        function selectStyle(styleVal, element) {
+            document.querySelectorAll('.radio-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+            element.querySelector('input').checked = true;
+        }
+
+        // Tabs switcher
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Logging utility
+        const logContainer = document.getElementById('logContainer');
+        const progressScreen = document.getElementById('progressScreen');
+
+        function addLog(message) {
+            const time = new Date().toLocaleTimeString();
+            const logLine = document.createElement('div');
+            logLine.className = 'log-line';
+            logLine.innerHTML = `<span class="log-time">[${time}]</span><span>${message}</span>`;
+            logContainer.appendChild(logLine);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        function clearLogs() {
+            logContainer.innerHTML = '';
+        }
+
+        // Submit form
+        optimizerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!selectedFile) {
+                alert('Please select a resume PDF file.');
+                return;
+            }
+
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const jobDescription = document.getElementById('jobDescription').value.trim();
+            const template = document.querySelector('input[name="template"]:checked').value;
+            const customInstructions = document.getElementById('customInstructions').value.trim();
+
+            // Prepare UI state
+            btnSubmit.disabled = true;
+            progressScreen.style.display = 'flex';
+            document.getElementById('placeholder').style.display = 'flex';
+            document.getElementById('resultsDashboard').style.display = 'none';
+            clearLogs();
+
+            addLog('Initializing ATS Optimizer Pipeline...');
+            addLog('[1/4] Pure Ingestion: Reading native PDF stream...');
+
+            const formData = new FormData();
+            formData.append('resume', selectedFile);
+            formData.append('api_key', apiKey);
+            formData.append('job_description', jobDescription);
+            formData.append('template', template);
+            formData.append('custom_instructions', customInstructions);
+
+            // Start polling progress or update log lines via fake flow and async fetch
+            const interval = setInterval(() => {
+                const logs = [
+                    '[2/4] Deconstruction: Converting visual PDF structure to clean markdown formatting...',
+                    'Deconstruction: Isolating metadata headers and structural sections...',
+                    '[3/4] AI Optimization: Sending parsed data stream to Gemini Free Tier (gemini-2.5-flash)...',
+                    'AI Optimization: Matching technical skills and adjusting experience bullets...'
+                ];
+                if (logs.length > 0 && Math.random() > 0.4) {
+                    const currentLogs = Array.from(logContainer.querySelectorAll('.log-line')).map(l => l.innerText);
+                    for (const log of logs) {
+                        if (!currentLogs.some(cl => cl.includes(log))) {
+                            addLog(log);
+                            break;
+                        }
+                    }
+                }
+            }, 3000);
+
+            try {
+                const response = await fetch('/optimize', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                clearInterval(interval);
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Server error occurred during optimization.');
+                }
+
+                const result = await response.json();
+                
+                addLog('AI Optimization complete. Compiling layout templates...');
+                addLog('[4/4] Compiling Output: Writing PDF using local canvas engine...');
+                addLog('Finished pipeline! Outputting final dashboard...');
+
+                setTimeout(() => {
+                    // Update scores
+                    document.getElementById('scoreBefore').textContent = result.ats_score_before;
+                    document.getElementById('scoreAfter').textContent = result.ats_score_after;
+
+                    // Set preview text
+                    document.getElementById('resumePreview').textContent = result.optimized_resume_markdown;
+                    document.getElementById('improvementSummaryBox').textContent = result.improvement_summary;
+
+                    // Build table
+                    const tableBody = document.getElementById('keywordsTableBody');
+                    tableBody.innerHTML = '';
+                    result.keyword_analysis.forEach(kw => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${kw.keyword}</strong></td>
+                            <td><span class="badge-status ${kw.found_before ? 'yes' : 'no'}">${kw.found_before ? 'Found' : 'Missing'}</span></td>
+                            <td><span class="badge-status ${kw.found_after ? 'yes' : 'no'}">${kw.found_after ? 'Found' : 'Missing'}</span></td>
+                            <td><span class="badge-importance ${kw.importance.toLowerCase()}">${kw.importance}</span></td>
+                        `;
+                        tableBody.appendChild(tr);
+                    });
+
+                    // Set download paths
+                    document.getElementById('downloadPdf').href = result.pdf_download_url;
+                    document.getElementById('downloadMd').href = result.md_download_url;
+
+                    // Swap views
+                    document.getElementById('placeholder').style.display = 'none';
+                    document.getElementById('resultsDashboard').style.display = 'flex';
+                    btnSubmit.disabled = false;
+                }, 1000);
+
+            } catch (err) {
+                clearInterval(interval);
+                addLog(`[ERROR] Optimization pipeline failed: ${err.message}`);
+                alert(`Error: ${err.message}`);
+                btnSubmit.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
