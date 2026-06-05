@@ -86,4 +86,37 @@ Ensure you have a **Gemini API Key** from [Google AI Studio](https://aistudio.go
 *Note: Both templates follow strict ATS parser-compliance rules (omitting flexbox and grid tags inside the PDF body to guarantee flawless left-to-right parsing order).*
 
 ---
+
+## 🧪 Running the Tests
+
+To verify PDF text extraction (using `markitdown`) and HTML-to-PDF conversion consistency (using `PyMuPDF`), you can run the `pytest` suite:
+
+```bash
+# If using uv (fastest)
+uv run pytest
+
+# If using standard python virtual environment
+source .venv/bin/activate
+pytest
+```
+
+## 🐳 Docker Deployment
+
+The application includes a multi-platform-ready, highly optimized Dockerfile using `python:3.11-slim` as the base image. It takes care of compiling PyMuPDF dependencies and isolates the runtime.
+
+### Build the Docker Image
+```bash
+docker build -t ats-resume-optimizer .
+```
+
+### Run the Docker Container
+Run the container, mapping port 5050 on your host to 5050 in the container:
+```bash
+docker run -d -p 5050:5050 ats-resume-optimizer
+```
+
+*Note: The Flask application in the container binds to `0.0.0.0` (all network interfaces) and uses `DOCKER_ENV=true` to skip automated browser execution inside the headless container. Access the web interface on `http://localhost:5050`.*
+
+---
 Designed for portability, privacy, and zero runtime cost.
+

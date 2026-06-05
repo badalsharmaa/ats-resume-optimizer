@@ -1,0 +1,28 @@
+# Git configuration and metadata
+.git
+.gitignore
+
+# OS specific files
+.DS_Store
+
+# Python cache and build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Local virtual environment
+.venv/
+venv/
+ENV/
+
+# Output directories
+outputs/*
+!outputs/.gitkeep
+
+# IDE and Editor configs
+.vscode/
+.idea/
+.project
+.pydevproject
