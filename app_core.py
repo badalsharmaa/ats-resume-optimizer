@@ -21,8 +21,12 @@ app = Flask(__name__)
 # Base directories
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = BASE_DIR / "templates"
-OUTPUTS_DIR = BASE_DIR / "outputs"
-OUTPUTS_DIR.mkdir(exist_ok=True)
+
+if os.environ.get("VERCEL"):
+    OUTPUTS_DIR = Path("/tmp")
+else:
+    OUTPUTS_DIR = BASE_DIR / "outputs"
+    OUTPUTS_DIR.mkdir(exist_ok=True)
 
 # Pydantic Schemas for Gemini Structured JSON output
 class KeywordAnalysisItem(BaseModel):
