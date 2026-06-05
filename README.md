@@ -51,7 +51,18 @@ Ensure you have a **Gemini API Key** from [Google AI Studio](https://aistudio.go
 ### On Windows:
 1. Double-click `run.bat` in File Explorer.
 
-*The script will bootstrap the local python sandbox, sync all package requirements, start the Flask server, and automatically open your default browser to the web interface.*
+*The launcher will bootstrap the local python sandbox, sync all package requirements, start the Flask server, and automatically open your default browser to the web interface.*
+
+### On Vercel (Cloud Hosting):
+1. Install the Vercel CLI:
+   ```bash
+   npm install -g vercel
+   ```
+2. Navigate to the project root folder and run:
+   ```bash
+   vercel
+   ```
+3. Follow the CLI prompts to link and deploy your project. Vercel will build the serverless Python environment automatically.
 
 ---
 
