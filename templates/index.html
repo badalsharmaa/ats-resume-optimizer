@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,139 +7,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Markdown Parser and Diffs Libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsdiff/5.2.0/diff.min.js"></script>
     <style>
         :root {
-            /* Default light mode variables (Apple-inspired) */
-            --bg-color: #f5f5f7;
-            --card-bg: rgba(255, 255, 255, 0.7);
-            --card-border: rgba(0, 0, 0, 0.06);
-            --accent-primary: #0071e3;
-            /* Apple Blue */
-            --accent-secondary: #8622e7;
-            /* Apple Purple */
-            --text-main: #1d1d1f;
-            /* Apple dark gray */
-            --text-muted: #86868b;
-            /* Apple light gray */
-            --success: #34c759;
-            --warning: #ff9500;
-
-            --input-bg: rgba(255, 255, 255, 0.85);
-            --upload-bg: rgba(0, 0, 0, 0.015);
-            --radio-bg: rgba(0, 0, 0, 0.02);
-            --log-bg: rgba(250, 250, 250, 0.95);
-            --score-bg: rgba(255, 255, 255, 0.85);
-            --preview-bg: #ffffff;
-            --preview-border: rgba(0, 0, 0, 0.06);
-            --preview-text: #1d1d1f;
-            --modal-bg: rgba(255, 255, 255, 0.95);
-        }
-
-        :root[data-theme="dark"] {
-            /* Dark mode override variables (Glassmorphism dark theme) */
             --bg-color: #0b0f19;
-            --card-bg: rgba(17, 24, 39, 0.65);
-            --card-border: rgba(255, 255, 255, 0.06);
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
             --accent-primary: #3b82f6;
             --accent-secondary: #8b5cf6;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
             --success: #10b981;
             --warning: #f59e0b;
-
-            --input-bg: rgba(17, 24, 39, 0.75);
-            --upload-bg: rgba(17, 24, 39, 0.35);
-            --radio-bg: rgba(17, 24, 39, 0.45);
-            --log-bg: #060913;
-            --score-bg: rgba(17, 24, 39, 0.55);
-            --preview-bg: rgba(6, 9, 19, 0.8);
-            --preview-border: rgba(255, 255, 255, 0.06);
-            --preview-text: #e5e7eb;
-            --modal-bg: rgba(17, 24, 39, 0.85);
-        }
-
-        /* Smooth theme switching */
-        body,
-        .panel,
-        .input-text,
-        .textarea,
-        header,
-        .upload-zone,
-        .radio-card,
-        .log-container,
-        .score-card,
-        .preview-box,
-        .modal-content,
-        dialog,
-        footer {
-            transition: background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* Theme Toggle Button */
-        .theme-toggle-btn {
-            background: rgba(0, 0, 0, 0.03);
-            border: 1px solid var(--card-border);
-            border-radius: 50%;
-            width: 2.2rem;
-            height: 2.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--text-main);
-            font-size: 1.1rem;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        :root[data-theme="dark"] .theme-toggle-btn {
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .theme-toggle-btn:hover {
-            background: rgba(0, 0, 0, 0.06);
-            transform: scale(1.05);
-        }
-
-        :root[data-theme="dark"] .theme-toggle-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        :root[data-theme="dark"] .sun-icon {
-            display: inline-flex;
-        }
-
-        :root[data-theme="dark"] .moon-icon {
-            display: none;
-        }
-
-        :root:not([data-theme="dark"]) .sun-icon {
-            display: none;
-        }
-
-        :root:not([data-theme="dark"]) .moon-icon {
-            display: inline-flex;
-        }
-
-        .logo-text {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            background: linear-gradient(to right, #0071e3, #8622e7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        :root[data-theme="dark"] .logo-text {
-            background: linear-gradient(to right, #ffffff, #a5b4fc) !important;
-            -webkit-background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
         }
 
         * {
@@ -150,89 +27,16 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Outfit', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Apple Liquid Background Blobs */
-        .liquid-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -2;
-            overflow: hidden;
-            background: var(--bg-color);
-            filter: blur(95px);
-            pointer-events: none;
-        }
-
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            mix-blend-mode: multiply;
-            opacity: 0.55;
-            animation: float 25s infinite alternate ease-in-out;
-            will-change: transform;
-        }
-
-        :root[data-theme="dark"] .blob {
-            mix-blend-mode: screen;
-            opacity: 0.35;
-        }
-
-        .blob1 {
-            width: 50vw;
-            height: 50vw;
-            background: radial-gradient(circle, rgba(0, 113, 227, 0.25) 0%, rgba(0, 113, 227, 0) 70%);
-            top: -10%;
-            left: -10%;
-            animation-duration: 32s;
-        }
-
-        .blob2 {
-            width: 55vw;
-            height: 55vw;
-            background: radial-gradient(circle, rgba(134, 34, 231, 0.2) 0%, rgba(134, 34, 231, 0) 70%);
-            bottom: -15%;
-            right: -10%;
-            animation-duration: 36s;
-            animation-delay: -8s;
-        }
-
-        .blob3 {
-            width: 45vw;
-            height: 45vw;
-            background: radial-gradient(circle, rgba(52, 199, 89, 0.15) 0%, rgba(52, 199, 89, 0) 70%);
-            top: 40%;
-            left: 35%;
-            animation-duration: 29s;
-            animation-delay: -14s;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            33% {
-                transform: translate(6%, -8%) scale(1.05);
-            }
-
-            66% {
-                transform: translate(-4%, 6%) scale(0.95);
-            }
-
-            100% {
-                transform: translate(0, 0) scale(1);
-            }
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
         }
 
         header {
@@ -257,22 +61,21 @@
         .logo-icon {
             width: 2.2rem;
             height: 2.2rem;
-            background: var(--accent-primary);
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
             font-size: 1.25rem;
-            box-shadow: 0 2px 8px rgba(0, 113, 227, 0.2);
-            color: white;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
         }
 
         .logo-text {
             font-size: 1.25rem;
             font-weight: 700;
             letter-spacing: -0.5px;
-            background: var(--);
+            background: linear-gradient(to right, #ffffff, #a5b4fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -290,112 +93,75 @@
         main {
             flex: 1;
             display: grid;
-            grid-template-columns: 280px 1fr 1.2fr;
+            grid-template-columns: 1fr 1.2fr;
             padding: 2rem;
             gap: 2rem;
-            max-width: 1800px;
+            max-width: 1600px;
             margin: 0 auto;
             width: 100%;
         }
 
-        @media (max-width: 1200px) {
-            main {
-                grid-template-columns: 1fr 1.2fr;
-            }
-
-            .sidebar-panel {
-                grid-column: span 2;
-            }
-        }
-
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
             main {
                 grid-template-columns: 1fr;
-            }
-
-            .sidebar-panel {
-                grid-column: span 1;
             }
         }
 
         .panel {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            border-radius: 12px;
-            /* standard Apple sheet */
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            padding: 1.5rem;
+            border-radius: 16px;
+            backdrop-filter: blur(16px);
+            padding: 2rem;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        :root[data-theme="dark"] .panel {
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            gap: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: border-color 0.3s;
         }
 
         .panel:hover {
-            border-color: rgba(0, 0, 0, 0.1);
-        }
-
-        :root[data-theme="dark"] .panel:hover {
-            border-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.12);
         }
 
         .panel-title {
-            font-size: 1.15rem;
+            font-size: 1.25rem;
             font-weight: 600;
             display: flex;
             align-items: center;
             gap: 0.5rem;
             border-bottom: 1px solid var(--card-border);
-            padding-bottom: 0.5rem;
-            letter-spacing: -0.2px;
+            padding-bottom: 0.75rem;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
+            gap: 0.5rem;
         }
 
         label {
-            font-size: 0.85rem;
+            font-size: 0.875rem;
             font-weight: 500;
-            color: #515154;
-        }
-
-        :root[data-theme="dark"] label {
             color: #d1d5db;
         }
 
-        .input-text,
-        .textarea {
+        .input-text, .textarea {
             width: 100%;
-            background: var(--input-bg);
+            background: rgba(17, 24, 39, 0.8);
             border: 1px solid var(--card-border);
-            border-radius: 8px;
-            /* Apple standard radius */
-            padding: 0.6rem 0.8rem;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
             color: var(--text-main);
             font-family: inherit;
-            font-size: 0.9rem;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.95rem;
+            transition: all 0.3s;
         }
 
-        .input-text:focus,
-        .textarea:focus {
+        .input-text:focus, .textarea:focus {
             outline: none;
             border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
-        }
-
-        :root[data-theme="dark"] .input-text:focus,
-        :root[data-theme="dark"] .textarea:focus {
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
         }
 
         .textarea {
@@ -410,15 +176,14 @@
             text-align: center;
             cursor: pointer;
             transition: all 0.3s;
-            background: var(--upload-bg);
+            background: rgba(17, 24, 39, 0.4);
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 0.75rem;
         }
 
-        .upload-zone:hover,
-        .upload-zone.dragover {
+        .upload-zone:hover, .upload-zone.dragover {
             border-color: var(--accent-primary);
             background: rgba(59, 130, 246, 0.05);
         }
@@ -466,7 +231,7 @@
 
         .radio-card {
             border: 1px solid var(--card-border);
-            background: var(--radio-bg);
+            background: rgba(17, 24, 39, 0.5);
             border-radius: 10px;
             padding: 1rem;
             display: flex;
@@ -527,17 +292,16 @@
         }
 
         .btn {
-            background: var(--accent-primary);
-            border: 1px solid rgba(0, 0, 0, 0.04);
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
             color: white;
-            padding: 0.65rem 1.2rem;
-            border-radius: 8px;
-            /* Apple native 8px radius */
-            font-size: 0.95rem;
-            font-weight: 500;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+            transition: all 0.3s;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -545,21 +309,12 @@
         }
 
         .btn:hover:not(:disabled) {
-            transform: scale(1.02);
-            filter: brightness(1.05);
-            box-shadow: 0 4px 12px rgba(0, 113, 227, 0.2);
-        }
-
-        :root[data-theme="dark"] .btn:hover:not(:disabled) {
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
-        }
-
-        .btn:active:not(:disabled) {
-            transform: scale(0.97);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
         }
 
         .btn:disabled {
-            opacity: 0.5;
+            opacity: 0.6;
             cursor: not-allowed;
             box-shadow: none;
         }
@@ -573,7 +328,7 @@
         }
 
         .log-container {
-            background: var(--log-bg);
+            background: #060913;
             border: 1px solid var(--card-border);
             border-radius: 10px;
             padding: 1rem;
@@ -605,15 +360,8 @@
         }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .scores-grid {
@@ -623,7 +371,7 @@
         }
 
         .score-card {
-            background: var(--score-bg);
+            background: rgba(17, 24, 39, 0.6);
             border: 1px solid var(--card-border);
             border-radius: 12px;
             padding: 1.25rem;
@@ -695,32 +443,22 @@
             border-color: rgba(255, 255, 255, 0.3);
         }
 
-        /* iOS Segmented Controls Styling */
         .tabs-header {
-            display: inline-flex;
-            background: rgba(0, 0, 0, 0.04);
-            border-radius: 10px;
-            padding: 3px;
-            gap: 2px;
-            border-bottom: none !important;
-            width: fit-content;
-        }
-
-        :root[data-theme="dark"] .tabs-header {
-            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            border-bottom: 1px solid var(--card-border);
+            gap: 1.5rem;
         }
 
         .tab-btn {
             background: none;
             border: none;
             color: var(--text-muted);
-            padding: 6px 14px;
-            font-size: 0.85rem;
+            padding: 0.75rem 0.25rem;
+            font-size: 0.95rem;
             font-weight: 500;
             cursor: pointer;
-            border-radius: 8px;
-            border-bottom: none !important;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
         }
 
         .tab-btn:hover {
@@ -728,15 +466,8 @@
         }
 
         .tab-btn.active {
-            color: var(--text-main) !important;
-            border-bottom: none !important;
-            background: #ffffff;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02);
-        }
-
-        :root[data-theme="dark"] .tab-btn.active {
-            background: rgba(255, 255, 255, 0.12) !important;
-            color: #ffffff !important;
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
         }
 
         .tab-pane {
@@ -763,14 +494,13 @@
             text-align: left;
         }
 
-        th,
-        td {
+        th, td {
             padding: 0.75rem;
             border-bottom: 1px solid var(--card-border);
         }
 
         th {
-            background: var(--input-bg);
+            background: rgba(17, 24, 39, 0.9);
             color: #d1d5db;
             font-weight: 600;
             position: sticky;
@@ -822,8 +552,8 @@
 
         /* Preview Panel */
         .preview-box {
-            background: var(--preview-bg);
-            border: 1px solid var(--preview-border);
+            background: rgba(6, 9, 19, 0.8);
+            border: 1px solid var(--card-border);
             border-radius: 8px;
             padding: 1.5rem;
             font-family: inherit;
@@ -831,7 +561,7 @@
             max-height: 450px;
             overflow-y: auto;
             white-space: pre-wrap;
-            color: var(--preview-text);
+            color: #e5e7eb;
         }
 
         .placeholder-text {
@@ -859,554 +589,31 @@
             border-top: 1px solid var(--card-border);
             margin-top: auto;
         }
-
-        /* Info Button Style */
-        .info-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--card-border);
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: inherit;
-            vertical-align: middle;
-            line-height: 1;
-            padding: 0;
-        }
-
-        .info-btn:hover {
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            color: #ffffff;
-            box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
-            transform: scale(1.1);
-        }
-
-        /* Glassmorphic Modal Dialog */
-        dialog#apiKeyGuide {
-            border: none;
-            border-radius: 16px;
-            background: var(--modal-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            max-width: 440px;
-            width: 90%;
-            margin: auto;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            padding: 0;
-            overflow: hidden;
-            opacity: 0;
-            transform: scale(0.95);
-            transition: opacity 0.3s ease, transform 0.3s ease, display 0.3s ease allow-discrete;
-        }
-
-        dialog#apiKeyGuide[open] {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* Standard CSS Transition for Entry/Exit of <dialog> */
-        @starting-style {
-            dialog#apiKeyGuide[open] {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-        }
-
-        dialog#apiKeyGuide::backdrop {
-            background-color: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            opacity: 0;
-            transition: opacity 0.3s ease, display 0.3s ease allow-discrete;
-        }
-
-        dialog#apiKeyGuide[open]::backdrop {
-            opacity: 1;
-        }
-
-        @starting-style {
-            dialog#apiKeyGuide[open]::backdrop {
-                opacity: 0;
-            }
-        }
-
-        .modal-content {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            padding: 1.75rem;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--card-border);
-            padding-bottom: 0.75rem;
-        }
-
-        .modal-header h3 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            background: linear-gradient(to right, #ffffff, #a5b4fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .modal-close-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 1.5rem;
-            font-weight: 300;
-            cursor: pointer;
-            line-height: 1;
-            transition: color 0.2s;
-            padding: 0 0.25rem;
-            margin-top: -4px;
-        }
-
-        .modal-close-btn:hover {
-            color: #ef4444;
-        }
-
-        .modal-body {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .guide-steps {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-        }
-
-        .guide-steps li {
-            display: flex;
-            gap: 0.75rem;
-            align-items: flex-start;
-            font-size: 0.9rem;
-            line-height: 1.45;
-        }
-
-        .step-num {
-            background: rgba(139, 92, 246, 0.15);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            color: #c084fc;
-            font-weight: 600;
-            font-size: 0.8rem;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 0.1rem;
-        }
-
-        .step-text {
-            color: #d1d5db;
-        }
-
-        .step-text a {
-            color: var(--accent-primary);
-            text-decoration: none;
-            font-weight: 500;
-            border-bottom: 1px dashed var(--accent-primary);
-            transition: all 0.2s;
-        }
-
-        .step-text a:hover {
-            color: #60a5fa;
-            border-bottom-style: solid;
-        }
-
-        .guide-note {
-            background: rgba(59, 130, 246, 0.08);
-            border: 1px solid rgba(59, 130, 246, 0.15);
-            border-radius: 10px;
-            padding: 0.75rem 1rem;
-            display: flex;
-            gap: 0.75rem;
-            align-items: flex-start;
-        }
-
-        .note-icon {
-            font-size: 1.1rem;
-            line-height: 1;
-        }
-
-        .note-text {
-            font-size: 0.8rem;
-            color: #9ca3af;
-            line-height: 1.4;
-        }
-
-        .modal-footer {
-            display: flex;
-            justify-content: flex-end;
-            border-top: 1px solid var(--card-border);
-            padding-top: 1rem;
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            padding: 0.65rem 1.25rem;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.15);
-            transform: translateY(-1px);
-        }
-
-        /* Versions list styles */
-        .versions-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            max-height: 400px;
-            overflow-y: auto;
-            margin-bottom: 1rem;
-        }
-
-        .version-item {
-            background: rgba(0, 0, 0, 0.02);
-            border: 1px solid rgba(0, 0, 0, 0.04);
-            border-radius: 8px;
-            padding: 0.75rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .version-item:hover {
-            background: rgba(0, 0, 0, 0.04);
-            border-color: rgba(0, 0, 0, 0.08);
-        }
-
-        .version-item.active {
-            background: var(--accent-primary) !important;
-            border-color: var(--accent-primary) !important;
-        }
-
-        .version-item.active .version-name {
-            color: #ffffff !important;
-        }
-
-        .version-item.active .version-meta {
-            color: rgba(255, 255, 255, 0.8) !important;
-        }
-
-        .version-item.active .btn-delete-version {
-            color: rgba(255, 255, 255, 0.8) !important;
-        }
-
-        .version-details {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-            overflow: hidden;
-            width: 80%;
-        }
-
-        .version-name {
-            font-size: 0.85rem;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            color: var(--text-main);
-        }
-
-        .version-meta {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-        }
-
-        .btn-delete-version {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 1.1rem;
-            padding: 0.25rem;
-            line-height: 1;
-            transition: color 0.2s;
-        }
-
-        .btn-delete-version:hover {
-            color: #ef4444;
-        }
-
-        .no-versions {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            text-align: center;
-            padding: 1.5rem 0;
-            border: 1px dashed var(--card-border);
-            border-radius: 8px;
-        }
-
-        /* Default light mode button and version card styles */
-        .btn-download {
-            background: rgba(0, 0, 0, 0.04);
-            color: #1d1d1f;
-            border: 1px solid rgba(0, 0, 0, 0.02);
-        }
-
-        .btn-download:hover {
-            background: rgba(0, 0, 0, 0.08);
-            border-color: rgba(0, 0, 0, 0.06);
-        }
-
-        .version-item {
-            background: rgba(0, 0, 0, 0.02);
-            border: 1px solid rgba(0, 0, 0, 0.04);
-            color: #1d1d1f;
-        }
-
-        .version-item:hover {
-            background: rgba(0, 0, 0, 0.04);
-            border-color: rgba(0, 0, 0, 0.08);
-        }
-
-        .version-item.active {
-            background: rgba(0, 113, 227, 0.1);
-            border-color: var(--accent-primary);
-        }
-
-        .btn-secondary {
-            background: rgba(0, 0, 0, 0.03);
-            color: var(--text-main);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(0, 0, 0, 0.06);
-            border-color: rgba(0, 0, 0, 0.08);
-        }
-
-        .badge {
-            background: rgba(134, 34, 231, 0.08);
-            border-color: rgba(134, 34, 231, 0.2);
-            color: #8622e7;
-        }
-
-        label {
-            color: #515154;
-            font-weight: 500;
-        }
-
-        .modal-header h3 {
-            background: linear-gradient(to right, #1d1d1f, #0071e3) !important;
-            -webkit-background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
-        }
-
-        header {
-            background: rgba(255, 255, 255, 0.6) !important;
-            border-bottom-color: rgba(0, 0, 0, 0.06) !important;
-        }
-
-        .guide-steps li {
-            color: #515154;
-        }
-
-        .guide-note {
-            background: rgba(0, 113, 227, 0.05);
-            border-color: rgba(0, 113, 227, 0.15);
-            color: #00438a;
-        }
-
-        .guide-steps .step-num {
-            background: rgba(0, 113, 227, 0.1);
-            color: #0071e3;
-        }
-
-        /* Dark mode overrides */
-        :root[data-theme="dark"] .btn-download {
-            background: rgba(255, 255, 255, 0.06);
-            color: #f3f4f6;
-            border-color: rgba(255, 255, 255, 0.02);
-        }
-
-        :root[data-theme="dark"] .btn-download:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        :root[data-theme="dark"] .version-item {
-            background: rgba(255, 255, 255, 0.03);
-            border-color: rgba(255, 255, 255, 0.08);
-            color: #f3f4f6;
-        }
-
-        :root[data-theme="dark"] .version-item:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.12);
-        }
-
-        :root[data-theme="dark"] .version-item.active {
-            background: rgba(59, 130, 246, 0.15);
-            border-color: var(--accent-primary);
-        }
-
-        :root[data-theme="dark"] .btn-secondary {
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-main);
-        }
-
-        :root[data-theme="dark"] .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.15);
-        }
-
-        :root[data-theme="dark"] .badge {
-            background: rgba(139, 92, 246, 0.15);
-            border-color: rgba(139, 92, 246, 0.3);
-            color: #c084fc;
-        }
-
-        :root[data-theme="dark"] label {
-            color: #d1d5db;
-        }
-
-        :root[data-theme="dark"] .modal-header h3 {
-            background: linear-gradient(to right, #ffffff, #a5b4fc) !important;
-            -webkit-background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
-        }
-
-        :root[data-theme="dark"] header {
-            background: rgba(11, 15, 25, 0.6) !important;
-            border-bottom-color: rgba(255, 255, 255, 0.06) !important;
-        }
-
-        :root[data-theme="dark"] .guide-steps li {
-            color: #9ca3af;
-        }
-
-        :root[data-theme="dark"] .guide-note {
-            background: rgba(59, 130, 246, 0.06);
-            border-color: rgba(59, 130, 246, 0.15);
-            color: #1e3a8a;
-        }
-
-        :root[data-theme="dark"] .guide-steps .step-num {
-            background: rgba(59, 130, 246, 0.1);
-            color: #3b82f6;
-        }
     </style>
 </head>
-
 <body>
-    <!-- Apple Liquid UI background -->
-    <div class="liquid-bg">
-        <div class="blob blob1"></div>
-        <div class="blob blob2"></div>
-        <div class="blob blob3"></div>
-    </div>
     <header>
         <div class="logo-container">
             <div class="logo-icon">▲</div>
             <div class="logo-text">ATS Resume Optimizer</div>
         </div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-            <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Toggle light/dark theme"
-                title="Toggle Light/Dark Theme">
-                <span class="sun-icon">☀️</span>
-                <span class="moon-icon">🌙</span>
-            </button>
-            <span class="badge">Zero-Install Studio</span>
-        </div>
+        <span class="badge">Zero-Install Studio</span>
     </header>
 
     <main>
-        <!-- Left Sidebar: Saved Versions -->
-        <div class="panel sidebar-panel" id="sidebarPanel" style="justify-content: flex-start;">
-            <div class="panel-title">Saved Versions</div>
-            <div id="versionsList" class="versions-list">
-                <div class="no-versions">No saved versions in this session.</div>
-            </div>
-            <button type="button" id="btnSaveCurrent" class="btn" style="padding: 0.75rem 1rem; font-size: 0.9rem;"
-                disabled>
-                Save Current Version
-            </button>
-        </div>
-
-        <!-- Left Column: Input Form (Middle) -->
+        <!-- Left Column: Input Form -->
         <div class="panel">
             <div class="panel-title">Resume & Optimization Config</div>
-
+            
             <form id="optimizerForm">
                 <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-
+                    
                     <div class="form-group">
-                        <label for="provider">AI Provider</label>
-                        <select id="provider" class="input-text" onchange="toggleProviderFields()">
-                            <option value="gemini" selected>Google Gemini (Cloud)</option>
-                            <option value="openai">OpenAI GPT (Cloud)</option>
-                            <option value="anthropic">Anthropic Claude (Cloud)</option>
-                            <option value="groq">Groq Llama/DeepSeek (Cloud)</option>
-                            <option value="deepseek">DeepSeek API (Cloud)</option>
-                            <option value="ollama">Ollama (Local Server)</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group" id="apiKeyGroup">
-                        <div style="display: flex; align-items: center; gap: 0.5rem;">
-                            <label for="apiKey" id="apiKeyLabel" style="margin-bottom: 0;">Gemini API Key</label>
-                            <button type="button" class="info-btn" id="btnApiKeyInfo" aria-label="API Key Guide"
-                                title="How to get an API key">i</button>
-                        </div>
+                        <label for="apiKey">Gemini API Key</label>
                         <input type="password" id="apiKey" class="input-text" placeholder="AIzaSy..." required>
-                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;" id="apiKeyNote">
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;">
                             Your key is processed locally and never stored on any server.
                         </div>
-                    </div>
-
-                    <div class="form-group" id="modelGroup">
-                        <label for="modelSelect">AI Model</label>
-                        <select id="modelSelect" class="input-text" onchange="handleModelChange()">
-                            <!-- Populated dynamically -->
-                        </select>
-                        <input type="text" id="modelCustom" class="input-text"
-                            style="margin-top: 0.5rem; display: none;" placeholder="Enter custom model name">
-                    </div>
-
-                    <div class="form-group" id="ollamaUrlGroup" style="display: none;">
-                        <label for="ollamaUrl">Ollama Server URL</label>
-                        <input type="text" id="ollamaUrl" class="input-text" value="http://localhost:11434/api/generate"
-                            placeholder="http://localhost:11434/api/generate">
                     </div>
 
                     <div class="form-group">
@@ -1425,8 +632,7 @@
 
                     <div class="form-group">
                         <label for="jobDescription">Target Job Description</label>
-                        <textarea id="jobDescription" class="textarea"
-                            placeholder="Paste the target job description here..." required></textarea>
+                        <textarea id="jobDescription" class="textarea" placeholder="Paste the target job description here..." required></textarea>
                     </div>
 
                     <div class="form-group">
@@ -1451,38 +657,13 @@
                         </div>
                     </div>
 
-                    <div class="form-group" id="accentColorGroup"
-                        style="display: none; flex-direction: column; gap: 0.5rem;">
-                        <label for="accentColor">Accent Color</label>
-                        <select id="accentColor" class="input-text"
-                            style="width: 100%; border-radius: 10px; padding: 0.75rem 1rem;">
-                            <option value="blue">Cool Blue</option>
-                            <option value="emerald">Emerald Green</option>
-                            <option value="purple">Purple</option>
-                            <option value="crimson">Crimson Red</option>
-                            <option value="slate">Slate Grey</option>
-                        </select>
-                    </div>
-
                     <div class="form-group">
                         <label for="customInstructions">Custom Prompt Adjustments (Optional)</label>
-                        <input type="text" id="customInstructions" class="input-text"
-                            placeholder="e.g. Focus on leadership aspects, ignore junior internship...">
-                    </div>
-
-                    <div id="cooldownContainer"
-                        style="display: none; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; padding: 1rem; color: #fca5a5; font-size: 0.9rem; align-items: center; gap: 0.75rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">
-                        <span style="font-size: 1.5rem;">⏳</span>
-                        <div>
-                            <strong>Rate Limit Cooldown Active:</strong>
-                            <span id="cooldownMessage">Please wait 60 seconds before retrying.</span>
-                            <div style="font-weight: bold; font-size: 1.1rem; margin-top: 0.25rem;"
-                                id="cooldownTimerText">Cooldown: 60s</div>
-                        </div>
+                        <input type="text" id="customInstructions" class="input-text" placeholder="e.g. Focus on leadership aspects, ignore junior internship...">
                     </div>
 
                     <button type="submit" id="btnSubmit" class="btn">
-                        Optimize Resume
+                        <span>⚡</span> Optimize Resume
                     </button>
                 </div>
             </form>
@@ -1502,8 +683,7 @@
             <div id="placeholder" class="placeholder-text">
                 <div class="placeholder-icon">🤖</div>
                 <h3>Awaiting Inputs</h3>
-                <p style="max-width: 300px;">Upload a PDF resume, paste a target job description, and start optimization
-                    to review metrics and preview the results here.</p>
+                <p style="max-width: 300px;">Upload a PDF resume, paste a target job description, and start optimization to review metrics and preview the results here.</p>
             </div>
 
             <!-- Real Results Dashboard -->
@@ -1528,189 +708,31 @@
                     </a>
                 </div>
 
-                <!-- Refinement Block -->
-                <div id="refinementContainer"
-                    style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--card-border); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
-                    <label for="refinementInstructions"
-                        style="font-weight: 600; font-size: 0.9rem; color: var(--accent-primary); display: block; margin-bottom: 0.2rem;">Refine
-                        Resume / Request Adjustments</label>
-                    <div style="display: flex; gap: 0.75rem;">
-                        <input type="text" id="refinementInstructions" class="input-text"
-                            placeholder="e.g. Focus more on leadership, or make it sound more research-focused..."
-                            style="flex: 1;">
-                        <button type="button" id="btnRefine" class="btn"
-                            style="padding: 0.75rem 1.25rem; font-size: 0.9rem; font-weight: 500; white-space: nowrap; box-shadow: none;">
-                            <span>🔄</span> Refine
-                        </button>
-                    </div>
-                </div>
-
                 <div class="tabs-header">
                     <button class="tab-btn active" onclick="switchTab('tabPreview', this)">Optimized Resume</button>
-                    <button class="tab-btn" onclick="switchTab('tabDiff', this); renderDiffView();">Diff View</button>
                     <button class="tab-btn" onclick="switchTab('tabKeywords', this)">Keyword Coverage</button>
-                    <button class="tab-btn" onclick="switchTab('tabGapAnalysis', this)">Gap Analysis</button>
-                    <button class="tab-btn" onclick="switchTab('tabLinkedIn', this)">LinkedIn Optimization</button>
                     <button class="tab-btn" onclick="switchTab('tabSummary', this)">Improvements</button>
                 </div>
 
                 <!-- Tab: Preview -->
                 <div id="tabPreview" class="tab-pane active">
-                    <div
-                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
-                        <div class="editor-controls" style="display: flex; gap: 0.5rem; align-items: center;">
-                            <button type="button" class="tab-btn active" id="btnViewSplit"
-                                onclick="setViewMode('split')"
-                                style="padding: 0.4rem 0.75rem; font-size: 0.8rem; border-radius: 6px;">Side-by-Side</button>
-                            <button type="button" class="tab-btn" id="btnViewEdit" onclick="setViewMode('edit')"
-                                style="padding: 0.4rem 0.75rem; font-size: 0.8rem; border-radius: 6px;">Editor
-                                Only</button>
-                            <button type="button" class="tab-btn" id="btnViewPreview" onclick="setViewMode('preview')"
-                                style="padding: 0.4rem 0.75rem; font-size: 0.8rem; border-radius: 6px;">Preview
-                                Only</button>
-                        </div>
-                        <button type="button" id="btnReRender" class="btn"
-                            style="padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 600; box-shadow: none;">
-                            <span>🔄</span> Re-render & Update
-                        </button>
-                    </div>
-
-                    <div class="editor-layout split" id="editorLayout" style="display: flex; gap: 1rem; width: 100%;">
-                        <div class="editor-pane" id="editorPane"
-                            style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem;">
-                            <label
-                                style="font-weight: 600; color: var(--accent-primary); font-size: 0.85rem; margin-bottom: 0;">Markdown
-                                Source</label>
-                            <textarea id="markdownEditor" class="textarea"
-                                style="height: 480px; font-family: monospace; font-size: 0.85rem; line-height: 1.5; resize: vertical;"
-                                placeholder="Edit your resume markdown here..."></textarea>
-                        </div>
-                        <div class="preview-pane" id="previewPane"
-                            style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem;">
-                            <label
-                                style="font-weight: 600; color: var(--accent-secondary); font-size: 0.85rem; margin-bottom: 0;">Live
-                                Preview</label>
-                            <div id="htmlPreview" class="preview-box"
-                                style="height: 480px; overflow-y: auto; background: var(--preview-bg); border-color: var(--preview-border); color: var(--preview-text);">
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Hidden element to maintain compatibility with other scripts -->
-                    <div id="resumePreview" style="display: none;"></div>
-                </div>
-
-                <!-- Tab: Diff View -->
-                <div id="tabDiff" class="tab-pane">
-                    <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem;">
-                        <label
-                            style="font-weight: 600; color: var(--accent-primary); font-size: 0.85rem; margin-bottom: 0;">Changes
-                            (Original vs Optimized Markdown)</label>
-                    </div>
-                    <div id="diffContainer" class="preview-box"
-                        style="max-height: 550px; overflow-y: auto; background: var(--log-bg); border-color: var(--card-border); padding: 0.5rem 0;">
-                        <!-- Diff lines will be rendered here -->
-                    </div>
+                    <div class="preview-box" id="resumePreview"></div>
                 </div>
 
                 <!-- Tab: Keywords -->
                 <div id="tabKeywords" class="tab-pane">
-                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-                        <div>
-                            <h4 style="margin-bottom: 0.5rem; color: var(--accent-primary); font-size: 0.9rem;">Hard
-                                Skills</h4>
-                            <div class="kw-table-container">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Keyword</th>
-                                            <th>Found Original?</th>
-                                            <th>Found Optimized?</th>
-                                            <th>Importance</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="hardSkillsTableBody"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <div>
-                            <h4 style="margin-bottom: 0.5rem; color: var(--accent-secondary); font-size: 0.9rem;">Soft
-                                Skills</h4>
-                            <div class="kw-table-container">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Keyword</th>
-                                            <th>Found Original?</th>
-                                            <th>Found Optimized?</th>
-                                            <th>Importance</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="softSkillsTableBody"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <div>
-                            <h4 style="margin-bottom: 0.5rem; color: #10b981; font-size: 0.9rem;">Tools / Platforms</h4>
-                            <div class="kw-table-container">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Keyword</th>
-                                            <th>Found Original?</th>
-                                            <th>Found Optimized?</th>
-                                            <th>Importance</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="toolsSkillsTableBody"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tab: Gap Analysis -->
-                <div id="tabGapAnalysis" class="tab-pane">
-                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-                        <div>
-                            <h4
-                                style="margin-bottom: 0.5rem; color: #ef4444; display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;">
-                                <span>🚨</span> Critical Missing Skills (Original Resume Gap)
-                            </h4>
-                            <ul id="criticalMissingSkillsList"
-                                style="padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.6; color: #fca5a5;">
-                                <!-- Critical missing skills -->
-                            </ul>
-                        </div>
-                        <div>
-                            <h4
-                                style="margin-bottom: 0.5rem; color: var(--warning); display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;">
-                                <span>⚠️</span> Nice-to-Have Missing Skills (Original Resume Gap)
-                            </h4>
-                            <ul id="niceToHaveMissingSkillsList"
-                                style="padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.6; color: #fde047;">
-                                <!-- Nice to have missing skills -->
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tab: LinkedIn Optimization -->
-                <div id="tabLinkedIn" class="tab-pane">
-                    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-                        <div>
-                            <label
-                                style="font-weight: 600; color: var(--accent-primary); display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">Optimized
-                                LinkedIn Headline</label>
-                            <div class="preview-box" id="linkedinHeadlineBox"
-                                style="max-height: 80px; padding: 1rem; font-weight: 500; border-color: rgba(59, 130, 246, 0.3);">
-                            </div>
-                        </div>
-                        <div>
-                            <label
-                                style="font-weight: 600; color: var(--accent-secondary); display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">LinkedIn
-                                'About' Section</label>
-                            <div class="preview-box" id="linkedinAboutBox" style="max-height: 350px;"></div>
-                        </div>
+                    <div class="kw-table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Keyword</th>
+                                    <th>Found Original?</th>
+                                    <th>Found Optimized?</th>
+                                    <th>Importance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="keywordsTableBody"></tbody>
+                        </table>
                     </div>
                 </div>
 
@@ -1726,52 +748,6 @@
         Zero-Install ATS Resume Optimizer Client | Designed for privacy, portability, and zero runtime cost.
     </footer>
 
-    <!-- Gemini API Key Guide Dialog -->
-    <dialog id="apiKeyGuide" closedby="any" aria-labelledby="guideTitle">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="guideTitle">Get a Free Gemini API Key</h3>
-                <button type="button" class="modal-close-btn" id="btnCloseGuide"
-                    aria-label="Close Guide">&times;</button>
-            </div>
-            <div class="modal-body">
-                <ol class="guide-steps">
-                    <li>
-                        <span class="step-num">1</span>
-                        <span class="step-text">Go to <a href="https://aistudio.google.com/" target="_blank"
-                                rel="noopener noreferrer">Google AI Studio</a>.</span>
-                    </li>
-                    <li>
-                        <span class="step-num">2</span>
-                        <span class="step-text">Sign in using your Google account.</span>
-                    </li>
-                    <li>
-                        <span class="step-num">3</span>
-                        <span class="step-text">Click the <strong>"Get API key"</strong> button.</span>
-                    </li>
-                    <li>
-                        <span class="step-num">4</span>
-                        <span class="step-text">Select <strong>"Create API key"</strong>, then choose a project or
-                            create a new one.</span>
-                    </li>
-                    <li>
-                        <span class="step-num">5</span>
-                        <span class="step-text">Copy your key and paste it in the field here.</span>
-                    </li>
-                </ol>
-                <div class="guide-note">
-                    <span class="note-icon">💡</span>
-                    <span class="note-text">Google AI Studio offers a free tier with generous limits, perfect for
-                        personal projects.</span>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="btn-secondary"
-                    style="width: 100%; text-align: center;">Go to Google AI Studio</a>
-            </div>
-        </div>
-    </dialog>
-
     <script>
         // Form & Upload Zone Handlers
         const dropZone = document.getElementById('dropZone');
@@ -1784,408 +760,10 @@
 
         // State variables
         let selectedFile = null;
-        let currentResult = null;
-        let savedVersions = [];
-
-        // Save current version button
-        const btnSaveCurrent = document.getElementById('btnSaveCurrent');
-        const versionsList = document.getElementById('versionsList');
-
-        // Initialize versions from localStorage
-        function initVersions() {
-            try {
-                const stored = localStorage.getItem('ats_resume_versions');
-                if (stored) {
-                    savedVersions = JSON.parse(stored);
-                }
-            } catch (e) {
-                console.error("Failed to parse saved versions from localStorage:", e);
-                savedVersions = [];
-            }
-            renderVersionsList();
-        }
-
-        function renderVersionsList() {
-            versionsList.innerHTML = '';
-            if (savedVersions.length === 0) {
-                versionsList.innerHTML = '<div class="no-versions">No saved versions in this session.</div>';
-                return;
-            }
-
-            savedVersions.forEach(ver => {
-                const item = document.createElement('div');
-                item.className = 'version-item';
-                if (currentResult && currentResult.id === ver.id) {
-                    item.classList.add('active');
-                }
-
-                // Extract human-friendly timestamp
-                const date = new Date(ver.timestamp);
-                const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-                item.innerHTML = `
-                    <div class="version-details" onclick="loadVersion('${ver.id}')">
-                        <div class="version-name">${ver.name}</div>
-                        <div class="version-meta">${timeStr} | Before: ${ver.result.ats_score_before}% -> After: ${ver.result.ats_score_after}%</div>
-                    </div>
-                    <button type="button" class="btn-delete-version" onclick="deleteVersion('${ver.id}', event)" title="Delete version">&times;</button>
-                `;
-                versionsList.appendChild(item);
-            });
-        }
-
-        function loadVersion(id) {
-            const ver = savedVersions.find(v => v.id === id);
-            if (!ver) return;
-
-            // Mark the active result
-            currentResult = { ...ver.result, id: ver.id };
-
-            displayResult(currentResult);
-            renderVersionsList();
-        }
-
-        window.deleteVersion = function (id, event) {
-            if (event) event.stopPropagation();
-            if (!confirm("Are you sure you want to delete this version?")) return;
-
-            savedVersions = savedVersions.filter(v => v.id !== id);
-            localStorage.setItem('ats_resume_versions', JSON.stringify(savedVersions));
-
-            if (currentResult && currentResult.id === id) {
-                currentResult = null;
-                btnSaveCurrent.disabled = true;
-                document.getElementById('placeholder').style.display = 'flex';
-                document.getElementById('resultsDashboard').style.display = 'none';
-            }
-
-            renderVersionsList();
-        };
-
-        window.loadVersion = function (id) {
-            loadVersion(id);
-        };
-
-        btnSaveCurrent.addEventListener('click', () => {
-            if (!currentResult) return;
-
-            const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            let defaultName = `Resume Version (${timeStr})`;
-
-            const jobDesc = document.getElementById('jobDescription').value.trim();
-            if (jobDesc) {
-                const words = jobDesc.split(/\s+/).slice(0, 3).join(' ').replace(/[^a-zA-Z0-9\s]/g, '');
-                if (words) {
-                    defaultName = `${words} (${timeStr})`;
-                }
-            }
-
-            const name = prompt("Enter a name for this optimized resume version:", defaultName);
-            if (name && name.trim()) {
-                const newId = 'ver_' + Date.now();
-                const newVersion = {
-                    id: newId,
-                    name: name.trim(),
-                    timestamp: new Date().toISOString(),
-                    result: {
-                        ats_score_before: currentResult.ats_score_before,
-                        ats_score_after: currentResult.ats_score_after,
-                        optimized_resume_markdown: currentResult.optimized_resume_markdown,
-                        original_resume_markdown: currentResult.original_resume_markdown,
-                        improvement_summary: currentResult.improvement_summary,
-                        keyword_analysis: currentResult.keyword_analysis,
-                        critical_missing_skills: currentResult.critical_missing_skills,
-                        nice_to_have_missing_skills: currentResult.nice_to_have_missing_skills,
-                        linkedin_optimization: currentResult.linkedin_optimization,
-                        pdf_download_url: currentResult.pdf_download_url,
-                        md_download_url: currentResult.md_download_url
-                    }
-                };
-
-                savedVersions.unshift(newVersion);
-                localStorage.setItem('ats_resume_versions', JSON.stringify(savedVersions));
-
-                currentResult.id = newId;
-                renderVersionsList();
-            }
-        });
-
-        function displayResult(result) {
-            document.getElementById('scoreBefore').textContent = result.ats_score_before;
-            document.getElementById('scoreAfter').textContent = result.ats_score_after;
-
-            document.getElementById('resumePreview').textContent = result.optimized_resume_markdown;
-            const mdEditor = document.getElementById('markdownEditor');
-            if (mdEditor) {
-                mdEditor.value = result.optimized_resume_markdown;
-            }
-            const htmlPrev = document.getElementById('htmlPreview');
-            if (htmlPrev && typeof marked !== 'undefined') {
-                htmlPrev.innerHTML = marked.parse(result.optimized_resume_markdown);
-            }
-            document.getElementById('improvementSummaryBox').textContent = result.improvement_summary;
-
-            const hardSkillsBody = document.getElementById('hardSkillsTableBody');
-            const softSkillsBody = document.getElementById('softSkillsTableBody');
-            const toolsSkillsBody = document.getElementById('toolsSkillsTableBody');
-
-            hardSkillsBody.innerHTML = '';
-            softSkillsBody.innerHTML = '';
-            toolsSkillsBody.innerHTML = '';
-
-            let hasHard = false, hasSoft = false, hasTools = false;
-
-            if (result.keyword_analysis) {
-                result.keyword_analysis.forEach(kw => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td><strong>${kw.keyword}</strong></td>
-                        <td><span class="badge-status ${kw.found_before ? 'yes' : 'no'}">${kw.found_before ? 'Found' : 'Missing'}</span></td>
-                        <td><span class="badge-status ${kw.found_after ? 'yes' : 'no'}">${kw.found_after ? 'Found' : 'Missing'}</span></td>
-                        <td><span class="badge-importance ${kw.importance.toLowerCase()}">${kw.importance}</span></td>
-                    `;
-
-                    const category = (kw.category || '').trim().toLowerCase();
-                    if (category.includes('hard')) {
-                        hardSkillsBody.appendChild(tr);
-                        hasHard = true;
-                    } else if (category.includes('soft')) {
-                        softSkillsBody.appendChild(tr);
-                        hasSoft = true;
-                    } else {
-                        toolsSkillsBody.appendChild(tr);
-                        hasTools = true;
-                    }
-                });
-            }
-
-            if (!hasHard) {
-                hardSkillsBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 1rem;">No Hard Skills identified.</td></tr>`;
-            }
-            if (!hasSoft) {
-                softSkillsBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 1rem;">No Soft Skills identified.</td></tr>`;
-            }
-            if (!hasTools) {
-                toolsSkillsBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 1rem;">No Tools/Platforms identified.</td></tr>`;
-            }
-
-            const criticalList = document.getElementById('criticalMissingSkillsList');
-            const niceList = document.getElementById('niceToHaveMissingSkillsList');
-
-            criticalList.innerHTML = '';
-            niceList.innerHTML = '';
-
-            if (result.critical_missing_skills && result.critical_missing_skills.length > 0) {
-                result.critical_missing_skills.forEach(skill => {
-                    const li = document.createElement('li');
-                    li.textContent = skill;
-                    criticalList.appendChild(li);
-                });
-            } else {
-                criticalList.innerHTML = `<li style="list-style-type: none; color: var(--text-muted);">No critical gaps identified.</li>`;
-            }
-
-            if (result.nice_to_have_missing_skills && result.nice_to_have_missing_skills.length > 0) {
-                result.nice_to_have_missing_skills.forEach(skill => {
-                    const li = document.createElement('li');
-                    li.textContent = skill;
-                    niceList.appendChild(li);
-                });
-            } else {
-                niceList.innerHTML = `<li style="list-style-type: none; color: var(--text-muted);">No nice-to-have gaps identified.</li>`;
-            }
-
-            const headlineBox = document.getElementById('linkedinHeadlineBox');
-            const aboutBox = document.getElementById('linkedinAboutBox');
-
-            if (result.linkedin_optimization) {
-                headlineBox.textContent = result.linkedin_optimization.headline || 'N/A';
-                aboutBox.textContent = result.linkedin_optimization.about || 'N/A';
-            } else {
-                headlineBox.textContent = 'N/A';
-                aboutBox.textContent = 'N/A';
-            }
-
-            document.getElementById('downloadPdf').href = result.pdf_download_url || '#';
-            document.getElementById('downloadMd').href = result.md_download_url || '#';
-
-            document.getElementById('placeholder').style.display = 'none';
-            document.getElementById('resultsDashboard').style.display = 'flex';
-
-            btnSaveCurrent.disabled = false;
-
-            // If the diff tab is currently active, refresh the diff view too
-            const diffTabBtn = Array.from(document.querySelectorAll('.tabs-header button')).find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes('tabDiff'));
-            if (diffTabBtn && diffTabBtn.classList.contains('active') && typeof renderDiffView === 'function') {
-                renderDiffView();
-            }
-        }
-
-        // Initialize versions on load
-        window.addEventListener('DOMContentLoaded', () => {
-            initVersions();
-            toggleProviderFields(); // Set initial state
-        });
-
-        const providerModels = {
-            gemini: [
-                { name: 'Gemini 2.5 Flash (Recommended)', value: 'gemini-2.5-flash' },
-                { name: 'Gemini 2.5 Pro', value: 'gemini-2.5-pro' }
-            ],
-            openai: [
-                { name: 'GPT-4o Mini', value: 'gpt-4o-mini' },
-                { name: 'GPT-4o', value: 'gpt-4o' },
-                { name: 'o1 Mini', value: 'o1-mini' },
-                { name: 'Custom Model...', value: 'custom' }
-            ],
-            anthropic: [
-                { name: 'Claude 3.5 Sonnet', value: 'claude-3-5-sonnet-20241022' },
-                { name: 'Claude 3.5 Haiku', value: 'claude-3-5-haiku-20241022' },
-                { name: 'Custom Model...', value: 'custom' }
-            ],
-            groq: [
-                { name: 'Llama 3.3 70B', value: 'llama-3.3-70b-versatile' },
-                { name: 'DeepSeek R1 (Llama 70B)', value: 'deepseek-r1-distill-llama-70b' },
-                { name: 'Mixtral 8x7B', value: 'mixtral-8x7b-32768' },
-                { name: 'Custom Model...', value: 'custom' }
-            ],
-            deepseek: [
-                { name: 'DeepSeek Chat', value: 'deepseek-chat' },
-                { name: 'DeepSeek Reasoner', value: 'deepseek-reasoner' },
-                { name: 'Custom Model...', value: 'custom' }
-            ],
-            ollama: [
-                { name: 'Llama 3', value: 'llama3' },
-                { name: 'Mistral', value: 'mistral' },
-                { name: 'Gemma 2', value: 'gemma2' },
-                { name: 'Custom Model...', value: 'custom' }
-            ]
-        };
-
-        const apiKeyPlaceholders = {
-            gemini: { label: 'Gemini API Key', placeholder: 'AIzaSy...' },
-            openai: { label: 'OpenAI API Key', placeholder: 'sk-proj-...' },
-            anthropic: { label: 'Anthropic API Key', placeholder: 'sk-ant-...' },
-            groq: { label: 'Groq API Key', placeholder: 'gsk_...' },
-            deepseek: { label: 'DeepSeek API Key', placeholder: 'sk-...' }
-        };
-
-        // Provider configuration toggle
-        window.toggleProviderFields = function () {
-            const provider = document.getElementById('provider').value;
-            const apiKeyGroup = document.getElementById('apiKeyGroup');
-            const apiKeyInput = document.getElementById('apiKey');
-            const apiKeyLabel = document.getElementById('apiKeyLabel');
-            const modelSelect = document.getElementById('modelSelect');
-            const ollamaUrlGroup = document.getElementById('ollamaUrlGroup');
-            const ollamaUrlInput = document.getElementById('ollamaUrl');
-
-            // 1. Populate model dropdown
-            modelSelect.innerHTML = '';
-            const models = providerModels[provider] || [];
-            models.forEach(m => {
-                const opt = document.createElement('option');
-                opt.value = m.value;
-                opt.textContent = m.name;
-                modelSelect.appendChild(opt);
-            });
-            handleModelChange();
-
-            // 2. Toggle API Key group
-            if (provider === 'ollama') {
-                apiKeyGroup.style.display = 'none';
-                apiKeyInput.required = false;
-                ollamaUrlGroup.style.display = 'block';
-                ollamaUrlInput.required = true;
-            } else {
-                apiKeyGroup.style.display = 'block';
-                apiKeyInput.required = true;
-                ollamaUrlGroup.style.display = 'none';
-                ollamaUrlInput.required = false;
-
-                // Update placeholder and label
-                const details = apiKeyPlaceholders[provider] || { label: 'API Key', placeholder: 'Enter API Key' };
-                apiKeyLabel.textContent = details.label;
-                apiKeyInput.placeholder = details.placeholder;
-            }
-        };
-
-        window.handleModelChange = function () {
-            const modelSelect = document.getElementById('modelSelect');
-            const modelCustom = document.getElementById('modelCustom');
-            if (modelSelect.value === 'custom') {
-                modelCustom.style.display = 'block';
-                modelCustom.required = true;
-            } else {
-                modelCustom.style.display = 'none';
-                modelCustom.required = false;
-            }
-        };
-
-        // Cooldown Timer
-        let cooldownInterval = null;
-        function triggerCooldown(seconds = 60) {
-            const container = document.getElementById('cooldownContainer');
-            const timerText = document.getElementById('cooldownTimerText');
-            const submitBtn = document.getElementById('btnSubmit');
-            const refineBtn = document.getElementById('btnRefine');
-
-            submitBtn.disabled = true;
-            if (refineBtn) refineBtn.disabled = true;
-            container.style.display = 'flex';
-
-            let remaining = seconds;
-            timerText.textContent = `Cooldown: ${remaining}s`;
-
-            if (cooldownInterval) clearInterval(cooldownInterval);
-
-            cooldownInterval = setInterval(() => {
-                remaining--;
-                if (remaining <= 0) {
-                    clearInterval(cooldownInterval);
-                    cooldownInterval = null;
-                    container.style.display = 'none';
-                    submitBtn.disabled = false;
-                    if (refineBtn) refineBtn.disabled = false;
-                } else {
-                    timerText.textContent = `Cooldown: ${remaining}s`;
-                }
-            }, 1000);
-        }
-
-        // API Key Guide Modal Handlers
-        const btnApiKeyInfo = document.getElementById('btnApiKeyInfo');
-        const apiKeyGuide = document.getElementById('apiKeyGuide');
-        const btnCloseGuide = document.getElementById('btnCloseGuide');
-
-        btnApiKeyInfo.addEventListener('click', () => {
-            apiKeyGuide.showModal();
-        });
-
-        btnCloseGuide.addEventListener('click', () => {
-            apiKeyGuide.close();
-        });
-
-        // Fallback for browsers without closedby support
-        if (!('closedBy' in HTMLDialogElement.prototype)) {
-            apiKeyGuide.addEventListener('click', (event) => {
-                if (event.target !== apiKeyGuide) return;
-                const rect = apiKeyGuide.getBoundingClientRect();
-                const isDialogContent = (
-                    rect.top <= event.clientY &&
-                    event.clientY <= rect.top + rect.height &&
-                    rect.left <= event.clientX &&
-                    event.clientX <= rect.left + rect.width
-                );
-                if (!isDialogContent) {
-                    apiKeyGuide.close();
-                }
-            });
-        }
 
         // Drag & Drop
         dropZone.addEventListener('click', () => resumeFileInput.click());
-
+        
         dropZone.addEventListener('dragover', (e) => {
             e.preventDefault();
             dropZone.classList.add('dragover');
@@ -2232,15 +810,6 @@
             document.querySelectorAll('.radio-card').forEach(card => card.classList.remove('active'));
             element.classList.add('active');
             element.querySelector('input').checked = true;
-
-            const accentColorGroup = document.getElementById('accentColorGroup');
-            if (accentColorGroup) {
-                if (styleVal === 'modern') {
-                    accentColorGroup.style.display = 'flex';
-                } else {
-                    accentColorGroup.style.display = 'none';
-                }
-            }
         }
 
         // Tabs switcher
@@ -2276,15 +845,9 @@
                 return;
             }
 
-            const provider = document.getElementById('provider').value;
             const apiKey = document.getElementById('apiKey').value.trim();
-            const ollamaUrl = document.getElementById('ollamaUrl').value.trim();
-            const modelSelect = document.getElementById('modelSelect').value;
-            const modelCustom = document.getElementById('modelCustom').value.trim();
-            const model = modelSelect === 'custom' ? modelCustom : modelSelect;
             const jobDescription = document.getElementById('jobDescription').value.trim();
             const template = document.querySelector('input[name="template"]:checked').value;
-            const accentColor = document.getElementById('accentColor') ? document.getElementById('accentColor').value : 'blue';
             const customInstructions = document.getElementById('customInstructions').value.trim();
 
             // Prepare UI state
@@ -2295,18 +858,33 @@
             clearLogs();
 
             addLog('Initializing ATS Optimizer Pipeline...');
+            addLog('[1/4] Pure Ingestion: Reading native PDF stream...');
 
             const formData = new FormData();
             formData.append('resume', selectedFile);
-            formData.append('provider', provider);
             formData.append('api_key', apiKey);
-            formData.append('ollama_url', ollamaUrl);
-            formData.append('model', model);
-            formData.append('ollama_model', model);
             formData.append('job_description', jobDescription);
             formData.append('template', template);
-            formData.append('accent_color', accentColor);
             formData.append('custom_instructions', customInstructions);
+
+            // Start polling progress or update log lines via fake flow and async fetch
+            const interval = setInterval(() => {
+                const logs = [
+                    '[2/4] Deconstruction: Converting visual PDF structure to clean markdown formatting...',
+                    'Deconstruction: Isolating metadata headers and structural sections...',
+                    '[3/4] AI Optimization: Sending parsed data stream to Gemini Free Tier (gemini-2.5-flash)...',
+                    'AI Optimization: Matching technical skills and adjusting experience bullets...'
+                ];
+                if (logs.length > 0 && Math.random() > 0.4) {
+                    const currentLogs = Array.from(logContainer.querySelectorAll('.log-line')).map(l => l.innerText);
+                    for (const log of logs) {
+                        if (!currentLogs.some(cl => cl.includes(log))) {
+                            addLog(log);
+                            break;
+                        }
+                    }
+                }
+            }, 3000);
 
             try {
                 const response = await fetch('/optimize', {
@@ -2314,353 +892,59 @@
                     body: formData
                 });
 
+                clearInterval(interval);
+
                 if (!response.ok) {
-                    let errorText = 'Server error occurred during optimization.';
-                    try {
-                        const errData = await response.json();
-                        errorText = errData.error || errorText;
-                    } catch (e) { }
-                    throw new Error(errorText);
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Server error occurred during optimization.');
                 }
 
-                const reader = response.body.getReader();
-                const decoder = new TextDecoder();
-                let buffer = '';
-                let finalResult = null;
-
-                while (true) {
-                    const { value, done } = await reader.read();
-                    if (done) break;
-                    buffer += decoder.decode(value, { stream: true });
-                    const lines = buffer.split('\n');
-                    buffer = lines.pop();
-
-                    for (const line of lines) {
-                        if (line.trim()) {
-                            const data = JSON.parse(line);
-                            if (data.type === 'log') {
-                                addLog(data.message);
-                            } else if (data.type === 'error') {
-                                throw new Error(data.message);
-                            } else if (data.type === 'result') {
-                                finalResult = data.data;
-                            }
-                        }
-                    }
-                }
-
-                if (!finalResult) {
-                    throw new Error("Pipeline completed but no results were returned.");
-                }
-
-                currentResult = finalResult;
-                displayResult(currentResult);
+                const result = await response.json();
+                
+                addLog('AI Optimization complete. Compiling layout templates...');
+                addLog('[4/4] Compiling Output: Writing PDF using local canvas engine...');
                 addLog('Finished pipeline! Outputting final dashboard...');
 
-            } catch (err) {
-                addLog(`[ERROR] Optimization pipeline failed: ${err.message}`);
-                alert(`Error: ${err.message}`);
+                setTimeout(() => {
+                    // Update scores
+                    document.getElementById('scoreBefore').textContent = result.ats_score_before;
+                    document.getElementById('scoreAfter').textContent = result.ats_score_after;
 
-                if (err.message.includes('429') || err.message.toLowerCase().includes('resourceexhausted') || err.message.toLowerCase().includes('resource_exhausted')) {
-                    triggerCooldown(60);
-                }
-            } finally {
-                if (!cooldownInterval) {
-                    btnSubmit.disabled = false;
-                }
-            }
-        });
+                    // Set preview text
+                    document.getElementById('resumePreview').textContent = result.optimized_resume_markdown;
+                    document.getElementById('improvementSummaryBox').textContent = result.improvement_summary;
 
-        // Refine Resume handler
-        const btnRefine = document.getElementById('btnRefine');
-        const refinementInstructions = document.getElementById('refinementInstructions');
-
-        btnRefine.addEventListener('click', async () => {
-            const instructions = refinementInstructions.value.trim();
-            if (!instructions) {
-                alert("Please enter refinement instructions.");
-                return;
-            }
-            if (!currentResult) {
-                alert("No optimized resume version to refine.");
-                return;
-            }
-
-            const provider = document.getElementById('provider').value;
-            const apiKey = document.getElementById('apiKey').value.trim();
-            const ollamaUrl = document.getElementById('ollamaUrl').value.trim();
-            const modelSelect = document.getElementById('modelSelect').value;
-            const modelCustom = document.getElementById('modelCustom').value.trim();
-            const model = modelSelect === 'custom' ? modelCustom : modelSelect;
-            const jobDescription = document.getElementById('jobDescription').value.trim();
-            const template = document.querySelector('input[name="template"]:checked').value;
-            const accentColor = document.getElementById('accentColor') ? document.getElementById('accentColor').value : 'blue';
-
-            // Prepare UI state
-            btnRefine.disabled = true;
-            btnSubmit.disabled = true;
-            progressScreen.style.display = 'flex';
-            clearLogs();
-
-            addLog('Initializing ATS Refinement Pipeline...');
-
-            // Preserve original resume markdown
-            const originalMd = currentResult ? currentResult.original_resume_markdown : '';
-
-            const formData = new FormData();
-            formData.append('provider', provider);
-            formData.append('api_key', apiKey);
-            formData.append('ollama_url', ollamaUrl);
-            formData.append('model', model);
-            formData.append('ollama_model', model);
-            formData.append('job_description', jobDescription);
-            formData.append('template', template);
-            formData.append('accent_color', accentColor);
-            formData.append('previous_resume', currentResult.optimized_resume_markdown);
-            formData.append('refinement_instructions', instructions);
-
-            try {
-                const response = await fetch('/refine', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                if (!response.ok) {
-                    let errorText = 'Server error occurred during refinement.';
-                    try {
-                        const errData = await response.json();
-                        errorText = errData.error || errorText;
-                    } catch (e) { }
-                    throw new Error(errorText);
-                }
-
-                const reader = response.body.getReader();
-                const decoder = new TextDecoder();
-                let buffer = '';
-                let finalResult = null;
-
-                while (true) {
-                    const { value, done } = await reader.read();
-                    if (done) break;
-                    buffer += decoder.decode(value, { stream: true });
-                    const lines = buffer.split('\n');
-                    buffer = lines.pop();
-
-                    for (const line of lines) {
-                        if (line.trim()) {
-                            const data = JSON.parse(line);
-                            if (data.type === 'log') {
-                                addLog(data.message);
-                            } else if (data.type === 'error') {
-                                throw new Error(data.message);
-                            } else if (data.type === 'result') {
-                                finalResult = data.data;
-                            }
-                        }
-                    }
-                }
-
-                if (!finalResult) {
-                    throw new Error("Refinement pipeline completed but no results were returned.");
-                }
-
-                currentResult = finalResult;
-                currentResult.original_resume_markdown = originalMd;
-                displayResult(currentResult);
-                addLog('Refinement complete! Updated dashboard.');
-                refinementInstructions.value = ''; // Clear input on success
-
-            } catch (err) {
-                addLog(`[ERROR] Refinement failed: ${err.message}`);
-                alert(`Error: ${err.message}`);
-
-                if (err.message.includes('429') || err.message.toLowerCase().includes('resourceexhausted') || err.message.toLowerCase().includes('resource_exhausted')) {
-                    triggerCooldown(60);
-                }
-            } finally {
-                if (!cooldownInterval) {
-                    btnRefine.disabled = false;
-                    btnSubmit.disabled = false;
-                }
-            }
-        });
-
-        // Theme Toggle Setup
-        const themeToggle = document.getElementById('themeToggle');
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', savedTheme);
-
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-        });
-
-        // Editor layout setViewMode
-        window.setViewMode = function (mode) {
-            const layout = document.getElementById('editorLayout');
-            const editorPane = document.getElementById('editorPane');
-            const previewPane = document.getElementById('previewPane');
-
-            document.getElementById('btnViewSplit').classList.remove('active');
-            document.getElementById('btnViewEdit').classList.remove('active');
-            document.getElementById('btnViewPreview').classList.remove('active');
-
-            if (mode === 'split') {
-                layout.style.flexDirection = 'row';
-                editorPane.style.display = 'flex';
-                previewPane.style.display = 'flex';
-                document.getElementById('btnViewSplit').classList.add('active');
-            } else if (mode === 'edit') {
-                editorPane.style.display = 'flex';
-                previewPane.style.display = 'none';
-                document.getElementById('btnViewEdit').classList.add('active');
-            } else if (mode === 'preview') {
-                editorPane.style.display = 'none';
-                previewPane.style.display = 'flex';
-                document.getElementById('btnViewPreview').classList.add('active');
-            }
-        };
-
-        // Live markdown preview updates
-        const markdownEditor = document.getElementById('markdownEditor');
-        if (markdownEditor) {
-            markdownEditor.addEventListener('input', () => {
-                const htmlPrev = document.getElementById('htmlPreview');
-                if (htmlPrev && typeof marked !== 'undefined') {
-                    htmlPrev.innerHTML = marked.parse(markdownEditor.value);
-                }
-            });
-        }
-
-        // Re-render and Update button
-        const btnReRender = document.getElementById('btnReRender');
-        if (btnReRender) {
-            btnReRender.addEventListener('click', async () => {
-                if (!currentResult) {
-                    alert("No optimized resume available to update.");
-                    return;
-                }
-
-                const editedMd = markdownEditor.value;
-                if (!editedMd.trim()) {
-                    alert("Resume content cannot be empty.");
-                    return;
-                }
-
-                btnReRender.disabled = true;
-                const originalText = btnReRender.innerHTML;
-                btnReRender.innerHTML = '<span>⏳</span> Updating...';
-
-                const template = document.querySelector('input[name="template"]:checked').value;
-                const accentColor = document.getElementById('accentColor') ? document.getElementById('accentColor').value : 'blue';
-
-                const formData = new FormData();
-                formData.append('markdown', editedMd);
-                formData.append('template', template);
-                formData.append('accent_color', accentColor);
-
-                try {
-                    const response = await fetch('/render', {
-                        method: 'POST',
-                        body: formData
+                    // Build table
+                    const tableBody = document.getElementById('keywordsTableBody');
+                    tableBody.innerHTML = '';
+                    result.keyword_analysis.forEach(kw => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${kw.keyword}</strong></td>
+                            <td><span class="badge-status ${kw.found_before ? 'yes' : 'no'}">${kw.found_before ? 'Found' : 'Missing'}</span></td>
+                            <td><span class="badge-status ${kw.found_after ? 'yes' : 'no'}">${kw.found_after ? 'Found' : 'Missing'}</span></td>
+                            <td><span class="badge-importance ${kw.importance.toLowerCase()}">${kw.importance}</span></td>
+                        `;
+                        tableBody.appendChild(tr);
                     });
 
-                    if (!response.ok) {
-                        let errText = "Failed to re-render.";
-                        try {
-                            const errData = await response.json();
-                            errText = errData.error || errText;
-                        } catch (e) { }
-                        throw new Error(errText);
-                    }
+                    // Set download paths
+                    document.getElementById('downloadPdf').href = result.pdf_download_url;
+                    document.getElementById('downloadMd').href = result.md_download_url;
 
-                    const data = await response.json();
+                    // Swap views
+                    document.getElementById('placeholder').style.display = 'none';
+                    document.getElementById('resultsDashboard').style.display = 'flex';
+                    btnSubmit.disabled = false;
+                }, 1000);
 
-                    // Update currentResult markdown and download URLs
-                    currentResult.optimized_resume_markdown = data.optimized_resume_markdown;
-                    currentResult.pdf_download_url = data.pdf_download_url;
-                    currentResult.md_download_url = data.md_download_url;
-
-                    // Update stored version in localStorage
-                    if (currentResult.id) {
-                        const verIndex = savedVersions.findIndex(v => v.id === currentResult.id);
-                        if (verIndex !== -1) {
-                            savedVersions[verIndex].result.optimized_resume_markdown = data.optimized_resume_markdown;
-                            savedVersions[verIndex].result.pdf_download_url = data.pdf_download_url;
-                            savedVersions[verIndex].result.md_download_url = data.md_download_url;
-                            localStorage.setItem('ats_resume_versions', JSON.stringify(savedVersions));
-                        }
-                    }
-
-                    // Refresh preview
-                    const htmlPrev = document.getElementById('htmlPreview');
-                    if (htmlPrev && typeof marked !== 'undefined') {
-                        htmlPrev.innerHTML = marked.parse(data.optimized_resume_markdown);
-                    }
-                    document.getElementById('downloadPdf').href = data.pdf_download_url;
-                    document.getElementById('downloadMd').href = data.md_download_url;
-
-                    alert("Resume updated & compiled successfully!");
-                } catch (err) {
-                    alert("Error updating resume: " + err.message);
-                } finally {
-                    btnReRender.disabled = false;
-                    btnReRender.innerHTML = originalText;
-                }
-            });
-        }
-
-        // Side-by-Side Diff View calculation
-        window.renderDiffView = function () {
-            const diffContainer = document.getElementById('diffContainer');
-            if (!currentResult) {
-                diffContainer.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--text-muted);">No optimized resume available to show diff.</div>';
-                return;
+            } catch (err) {
+                clearInterval(interval);
+                addLog(`[ERROR] Optimization pipeline failed: ${err.message}`);
+                alert(`Error: ${err.message}`);
+                btnSubmit.disabled = false;
             }
-
-            const originalMd = currentResult.original_resume_markdown || '';
-            const optimizedMd = currentResult.optimized_resume_markdown || '';
-
-            if (!originalMd) {
-                diffContainer.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--text-muted);">Original parsed resume content not available. Make sure to upload and optimize a resume first.</div>';
-                return;
-            }
-
-            if (typeof Diff === 'undefined') {
-                diffContainer.innerHTML = '<div style="text-align: center; padding: 2rem; color: #ef4444;">Error: jsdiff library is not loaded.</div>';
-                return;
-            }
-
-            const diff = Diff.diffLines(originalMd, optimizedMd);
-            let diffHtml = '';
-
-            diff.forEach((part) => {
-                const lines = part.value.split('\n');
-                if (lines.length > 1 && lines[lines.length - 1] === '') {
-                    lines.pop();
-                }
-
-                lines.forEach(line => {
-                    const escapedValue = line
-                        .replace(/&/g, '&amp;')
-                        .replace(/</g, '&lt;')
-                        .replace(/>/g, '&gt;');
-
-                    if (part.added) {
-                        diffHtml += `<div class="diff-line added" style="background-color: rgba(16, 185, 129, 0.15); color: #34d399; font-family: monospace; font-size: 0.85rem; line-height: 1.6; white-space: pre-wrap; padding: 0.1rem 0.5rem; border-left: 3px solid #10b981;">+ ${escapedValue}</div>`;
-                    } else if (part.removed) {
-                        diffHtml += `<div class="diff-line removed" style="background-color: rgba(239, 68, 68, 0.15); color: #f87171; font-family: monospace; font-size: 0.85rem; line-height: 1.6; white-space: pre-wrap; padding: 0.1rem 0.5rem; border-left: 3px solid #ef4444;">- ${escapedValue}</div>`;
-                    } else {
-                        diffHtml += `<div class="diff-line unchanged" style="color: var(--text-muted); font-family: monospace; font-size: 0.85rem; line-height: 1.6; white-space: pre-wrap; padding: 0.1rem 0.5rem; border-left: 3px solid transparent;">  ${escapedValue}</div>`;
-                    }
-                });
-            });
-
-            diffContainer.innerHTML = diffHtml || '<div style="text-align: center; padding: 2rem; color: var(--text-muted);">No changes detected.</div>';
-        };
+        });
     </script>
 </body>
-
 </html>
